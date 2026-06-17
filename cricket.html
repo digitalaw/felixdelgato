@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cricket — Felix Delgato</title>
+  <meta name="description" content="Cricket. She appears in the book. She is not a metaphor.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #1a1a24;
+      --bg-surface:  #22222f;
+      --bg-card:     #2a2a3a;
+      --text:        #ede9e0;
+      --text-muted:  #9a9080;
+      --accent:      #c2511f;
+      --accent-alt:  #254876;
+      --border:      #363648;
+      --serif:       'Playfair Display', Georgia, serif;
+      --sans:        'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2.5rem;
+      background: rgba(26, 26, 36, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-back {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--text); }
+    .nav-back::before { content: '← '; }
+    .nav-title {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* ── HERO ────────────────────────────────────── */
+    #hero {
+      padding: 10rem 2.5rem 5rem;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    #hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+    #hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    /* ── PORTRAIT — full bleed ───────────────────── */
+    .photo-full {
+      width: 100%;
+      line-height: 0;
+      position: relative;
+    }
+    .photo-full img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .photo-full .photo-caption {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      opacity: 0.5;
+    }
+
+    /* ── COPY BLOCK ──────────────────────────────── */
+    .copy-block {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem;
+    }
+    .copy-block p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+    .copy-block p:last-child { margin-bottom: 0; }
+    .copy-block .pull {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.45;
+      margin: 3rem 0;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--accent);
+    }
+
+    /* ── PHOTO GRID ──────────────────────────────── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--border);
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+    }
+    .photo-grid .grid-item {
+      position: relative;
+      overflow: hidden;
+      line-height: 0;
+      background: var(--bg);
+    }
+    .photo-grid .grid-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .photo-grid .grid-item:hover img { transform: scale(1.03); }
+    .photo-grid .grid-item.tall {
+      grid-row: span 2;
+    }
+    .photo-grid .grid-item .grid-caption {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      opacity: 0.55;
+    }
+
+    /* ── CLOSING ─────────────────────────────────── */
+    .closing {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem 4rem;
+      text-align: center;
+    }
+    .closing p {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 3rem;
+    }
+    .closing .back-link {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.2rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .closing .back-link:hover { color: var(--text); border-color: var(--text-muted); }
+
+    /* ── SUBSCRIBE NUDGE ─────────────────────────── */
+    .subscribe-nudge {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+    .subscribe-nudge p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 0.5rem;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .newsletter-form input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      outline: none;
+      border-radius: 2px;
+    }
+    .newsletter-form input::placeholder { color: var(--text-muted); opacity: 0.5; }
+    .newsletter-form input:focus { border-color: var(--text-muted); }
+    .btn-primary {
+      padding: 0.75rem 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      padding: 2rem 2.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+    footer a {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+    footer a:hover { opacity: 1; }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      #hero { padding: 8rem 1.25rem 3.5rem; }
+      .copy-block { padding: 3.5rem 1.25rem; }
+      .closing { padding: 3.5rem 1.25rem 3rem; }
+      .subscribe-nudge { padding: 2.5rem 1.25rem; }
+      .newsletter-form { flex-direction: column; }
+      .photo-grid { grid-template-columns: 1fr; }
+      .photo-grid .grid-item.tall { grid-row: span 1; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-back">Felix Delgato</a>
+    <span class="nav-title">Cricket</span>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="eyebrow">A note on Cricket</p>
+    <h1>Cricket</h1>
+    <p>She appears in the book. She is not a metaphor. She is Cricket, and she is exactly as she appears on the page, and she was there for all of it.</p>
+  </section>
+
+  <!-- PORTRAIT — full width -->
+  <div class="photo-full">
+    <img src="cricket-portrait.png" alt="Cricket — afternoon light">
+    <span class="photo-caption">Santa Barbara</span>
+  </div>
+
+  <!-- COPY -->
+  <div class="copy-block">
+    <p>There is a certain kind of animal that does not perform for the room. Cricket is that animal. She has green-gold eyes that scan you the way a very good editor reads a first draft — completely, without sentiment, noting everything.</p>
+
+    <div class="pull">"He has a cat named Cricket. Cricket was there for all of it."</div>
+
+    <p>She was present for the first draft, the second draft, the chapter that got cut entirely, the chapter that replaced it, the argument about the ending, and the morning the ending finally arrived. She did not offer notes. Her notes are implied.</p>
+    <p>Felix has made one promise as a writer: to always tell the truth. Cricket has made no promises. Cricket does not need to.</p>
+  </div>
+
+  <!-- HAMMOCK -->
+  <div class="photo-full">
+    <img src="cricket-hammock.jpg" alt="Cricket in the hammock, Nayarit coast">
+    <span class="photo-caption">Nayarit coast</span>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <p>Cricket does not answer emails.<br>Cricket is busy.</p>
+    <a href="index.html" class="back-link">Return to Felix Delgato</a>
+  </div>
+
+  <!-- SUBSCRIBE -->
+  <div class="subscribe-nudge">
+    <p>Early chapter access. Occasional dispatches from the coast. No algorithm.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="your@email.com" aria-label="Email address">
+      <button type="submit" class="btn-primary">Subscribe</button>
+    </form>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Felix Delgato</span>
+    <a href="index.html">felixdelgato.com</a>
+  </footer>
+
+</body>
+</html>
